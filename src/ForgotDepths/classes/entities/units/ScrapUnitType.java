@@ -10,3 +10,4 @@ public class ScrapUnitType extends UnitType {
         researchCostMultiplier = 0;
     }
 }
+

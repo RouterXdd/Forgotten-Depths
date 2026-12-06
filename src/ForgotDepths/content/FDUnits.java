@@ -1,6 +1,8 @@
 package ForgotDepths.content;
 
 import ForgotDepths.classes.entities.abilities.ConstantStatusAbility;
+import ForgotDepths.classes.entities.comp.Drillc;
+import ForgotDepths.classes.entities.units.DrillUnitType;
 import ForgotDepths.classes.entities.units.ScrapUnitType;
 import ForgotDepths.graphics.FDPal;
 import arc.Core;
@@ -27,9 +29,14 @@ import static mindustry.content.StatusEffects.*;
 public class FDUnits {
     public static UnitType
     //player
-    abandoned,
+    abandoned, driver,
     //scrapyard
-    armedBox, springling, roller, dreadnought;
+    armedBox, springling, roller, dreadnought, spectrum,
+    //quarry
+    drill, wiremaw, voltstriker, lurkstrider, voltheart,
+    //city
+    flareling, rasp, droneweaver, purveyor, orbital
+    ;
     public static void load() {
         abandoned = new ScrapUnitType("abandoned"){{
             aiController = BuilderAI::new;
@@ -111,6 +118,7 @@ public class FDUnits {
                         }});
             databaseTag = "uninfected";
         }};
+
         armedBox = new ScrapUnitType("armed-box"){{
             aiController = SuicideAI::new;
 
@@ -451,6 +459,57 @@ public class FDUnits {
                 }});
             }});
             databaseTag = "scrapyard";
+        }};
+
+        drill = new DrillUnitType("drill"){{
+            aiController = SuicideAI::new;
+            speed = 1.15f;
+            accel = 0.3f;
+            drag = 0.08f;
+            hitSize = 10f;
+            health = 110;
+            constructor = Drillc::create;
+            omniMovement = false;
+            faceTarget = true;
+            treadRects = new Rect[]{new Rect(30 - 50f, 30 - 50f, 5, 10), new Rect(30 - 50f, 59 - 50f, 5, 10)};
+
+
+            weapons.add(new Weapon("drill"){{
+                reload = 10f;
+                shootCone = 360f;
+                ejectEffect = Fx.none;
+                activeSound = Sounds.loopDrill;
+                activeSoundVolume = 0.4f;
+                x = 0;
+                shootY = 28 / 4f;
+                y = 0f;
+                mirror = false;
+                rotate = false;
+                top = false;
+                rotationLimit = 10;
+                bullet = new BasicBulletType(2.75f, 18){{
+                    sprite = "circle";
+                    shrinkY = shrinkX = 0;
+                    backColor = frontColor = trailColor = FDPal.infectedColor;
+                    height = width = 0;
+                    collideTerrain = true;
+                    lifetime = 5;
+                    shootEffect = Fx.none;
+                    despawnEffect = Fx.none;
+                    hitEffect = new ParticleEffect(){{
+                        length = 20;
+                        cone = 360;
+                        lifetime = 20;
+                        particles = 4;
+                        region = "fd-blur-particle";
+                        sizeFrom = sizeTo = 3f;
+                        colorFrom = FDPal.infectedColor;
+                        colorTo = Color.valueOf("FF000000");
+                    }};
+                    smokeEffect = Fx.none;
+                }};
+            }});
+            databaseTag = "quarry";
         }};
     }
 }

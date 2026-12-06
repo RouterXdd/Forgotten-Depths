@@ -36,7 +36,7 @@ public class ChargeWall extends Wall {
         lightningCColor = FDPal.shockColor;
         chargeReq = 40;
         chargeShift = 1;
-        lightningCDamage = 20;
+        lightningCDamage = 10;
         lightningCAmount = 4;
         lightningCLength = 6;
     }

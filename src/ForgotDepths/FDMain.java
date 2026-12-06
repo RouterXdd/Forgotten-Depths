@@ -30,7 +30,7 @@ public class FDMain extends Mod{
         Events.on(EventType.ClientLoadEvent.class, (e) -> {
             demoDialog = new DemoCompletionDialog();
             try {
-                Reflect.set(MenuFragment.class, Vars.ui.menufrag, "renderer", new FDMenuRenderer());
+                Reflect.set(MenuFragment.class, Vars.ui.menufrag, "renderer", new FDMenuRenderer(1/*Mathf.random(1, 3)*/));
             } catch (Exception var2) {
                 Log.err("Failed to replace renderer", var2);
             }

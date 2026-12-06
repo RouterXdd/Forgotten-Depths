@@ -1,25 +1,23 @@
 package ForgotDepths.content;
 
-import ForgotDepths.classes.blocks.defence.ChargeWall;
-import ForgotDepths.classes.blocks.defence.PowerAmmoTurret;
+import ForgotDepths.classes.blocks.defence.*;
 import ForgotDepths.classes.blocks.environment.*;
+import ForgotDepths.classes.blocks.power.LinkLessNode;
 import ForgotDepths.classes.blocks.production.WretchingDrill;
 import ForgotDepths.classes.blocks.storage.ScrapCore;
 import ForgotDepths.classes.blocks.units.MechPad;
 import ForgotDepths.classes.campain.DisabledUnit;
+import ForgotDepths.classes.campain.LayingMine;
 import ForgotDepths.graphics.FDPal;
 import arc.Core;
 import arc.graphics.Color;
 import arc.math.Interp;
-import mindustry.content.Blocks;
 import mindustry.content.Fx;
-import mindustry.content.Items;
 import mindustry.content.StatusEffects;
 import mindustry.entities.bullet.*;
 import mindustry.entities.effect.*;
 import mindustry.entities.part.RegionPart;
 import mindustry.gen.Sounds;
-import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.Category;
 import mindustry.type.Item;
@@ -31,7 +29,6 @@ import mindustry.world.blocks.production.GenericCrafter;
 import mindustry.world.draw.*;
 import mindustry.world.meta.BuildVisibility;
 
-import static ForgotDepths.content.FDFX.*;
 import static ForgotDepths.content.FDItems.*;
 import static ForgotDepths.content.FDUnits.*;
 import static mindustry.type.ItemStack.*;
@@ -46,18 +43,20 @@ public class FDBlocks {
             //Quarry
             shaftStone, shaftStoneWall, tarnishedLeadOre, surgeGrowthFloor, surgeGrowth, surgeCluster,
             //Hazards
-            scraplash, disabledDreadnought,
+            scraplash, disabledDreadnought, quarryMine, quarryMineLarge,
         //crafting
-        pressurizer,
+        pressurizer, cellForge,
+        //power
+        surgeDischarger, transmitter,
         //distribution
         scrapShifter, scrapRouter, scrapOverpass,
         //production
-        scrapper,
+        scrapper, collector,
         //storage
         scrapCore,
         //defence
         trueScrapWall, largeTrueScrapWall, tarnishedWall, largeTarnishedWall,
-        turret, ranger, amp,
+        turret, ranger, amp, surgeCrystal,
         //unit
         tarnishedPad, dronePrinter
             ;
@@ -315,6 +314,10 @@ public class FDBlocks {
                 }}
             );
         }};
+        quarryMine = new LayingMine("quarry-mine"){{
+            requirements(Category.logic, BuildVisibility.sandboxOnly, with());
+            size = 3;
+        }};
 
         //crafting
         pressurizer = new GenericCrafter("pressurizer"){{
@@ -332,6 +335,27 @@ public class FDBlocks {
                 sinMag = 4;
             }}, new DrawDefault());
             researchCostMultiplier = 0.35f;
+        }};
+        cellForge = new GenericCrafter("cell-forge"){{
+            requirements(Category.crafting, with(oldScrap, 95, tarnishedLead, 150, powerCrystal, 40));
+            craftTime = 3.2f * 60f;
+            size = 3;
+            consumeItems(with(tarnishedLead, 3, powerCrystal, 2));
+            consumePower(4);
+
+            outputItems = with(overdriveCell, 1);
+
+            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawDefault());
+            researchCostMultiplier = 0.3f;
+        }};
+
+        //power
+        transmitter = new LinkLessNode("transmitter"){{
+            requirements(Category.power, with(tarnishedLead, 4, powerCrystal, 2));
+            configurable = false;
+            laserRange = 10;
+            sameBlockConnection = true;
+            maxNodes = Integer.MAX_VALUE;
         }};
 
         //distribution
@@ -437,7 +461,7 @@ public class FDBlocks {
             glowAmount = 3;
             chargeReq = 160;
             chargeShift = 1.75f;
-            lightningCDamage = 20;
+            lightningCDamage = 10;
             lightningCAmount = 8;
             lightningCLength = 8;
         }};
@@ -586,7 +610,7 @@ public class FDBlocks {
         amp = new PowerAmmoTurret("amp"){{
             requirements(Category.turret, with(tarnishedLead, 55, powerCrystal, 15));
             shootType = new LightningBulletType(){{
-                damage = 12;
+                damage = 8;
                 lightningLength = (int) (60 / 4f);
                 collidesAir = false;
                 ammoMultiplier = 1f;
@@ -660,6 +684,7 @@ public class FDBlocks {
         tarnishedPad = new MechPad("tarnished-pad"){{
             requirements(Category.units, with(tarnishedLead, 250, powerCrystal, 65, overdriveCell, 20));
             size = 3;
+            consumePower(5.5f);
         }};
     }
 }

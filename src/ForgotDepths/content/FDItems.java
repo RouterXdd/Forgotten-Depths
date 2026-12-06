@@ -4,7 +4,9 @@ import arc.graphics.Color;
 import mindustry.type.*;
 
 public class FDItems {
-    public static Item oldScrap, scrapPlate, tarnishedLead, powerCrystal, overdriveCell, purePlatinum, desolateJade, hollowIce, kineticBronze
+    public static Item oldScrap, scrapPlate, tarnishedLead, powerCrystal, overdriveCell, purePlatinum, desolateJade, hollowIce, kineticBronze, moltenStone;
+
+    public static Liquid lava
 
             ;
     public static void load(){
