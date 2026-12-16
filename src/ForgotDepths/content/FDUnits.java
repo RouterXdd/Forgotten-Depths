@@ -1,6 +1,7 @@
 package ForgotDepths.content;
 
 import ForgotDepths.classes.entities.abilities.ConstantStatusAbility;
+import ForgotDepths.classes.entities.bullets.HookBulletType;
 import ForgotDepths.classes.entities.comp.Drillc;
 import ForgotDepths.classes.entities.units.DrillUnitType;
 import ForgotDepths.classes.entities.units.ScrapUnitType;
@@ -510,6 +511,81 @@ public class FDUnits {
                 }};
             }});
             databaseTag = "quarry";
+        }};
+        wiremaw = new ScrapUnitType("wiremaw"){{
+
+            lowAltitude = false;
+            drag = 0.12f;
+            speed = 1.75f;
+            rotateSpeed = 8f;
+            fogRadius = 8f;
+            itemCapacity = 50;
+            health = 340f;
+            hitSize = 10f;
+            constructor = LegsUnit::create;
+            legLength = 15f;
+            hovering = true;
+            lockLegBase = true;
+            legContinuousMove = false;
+            legExtension = -3f;
+            legBaseOffset = 4f;
+            legMaxLength = 1f;
+            legMinLength = 0.35f;
+            legLengthScl = 0.95f;
+            legForwardScl = 0.5f;
+
+            legMoveSpace = 2.5f;
+            groundLayer = Layer.legUnit;
+
+            weapons.add(new Weapon(modName + "-abandoned-weapon"){{
+                top = true;
+                reload = 40f;
+                rotate = true;
+                shootCone = 20;
+                mirror = false;
+                x = 0f;
+                y = -3f;
+                shootY = 8.75f;
+                recoil = 0;
+
+                ejectEffect = Fx.none;
+
+                bullet = new HookBulletType(4, 20){{
+                    sprite = "large-bomb";
+                    shrinkY = shrinkX = 0;
+                    spin = 0.4f;
+                    backColor = frontColor = trailColor = FDPal.playerColor;
+                    height = width = 8;
+                    trailWidth = 1.5f;
+                    trailLength = 6;
+                    homingPower = 0.025f;
+                    collideTerrain = true;
+                    keepVelocity = false;
+                    lifetime = 35;
+                    despawnEffect = hitEffect = new ParticleEffect(){{
+                        length = 25;
+                        cone = 25;
+                        lifetime = 19;
+                        particles = 3;
+                        region = "fd-blur-particle";
+                        sizeFrom = sizeTo = 3.5f;
+                        colorFrom = FDPal.playerColor;
+                        colorTo = Color.valueOf("0000ff00");
+                    }};
+                    shootEffect = new ParticleEffect(){{
+                        length = 0;
+                        lifetime = 20;
+                        region = "fd-blur-circle";
+                        particles = 1;
+                        sizeFrom = 0;
+                        sizeTo = 12;
+                        colorFrom = FDPal.playerColor;
+                        colorTo = Color.valueOf("0000ff00");
+                    }};
+                    smokeEffect = Fx.none;
+                }};
+            }});
+            databaseTag = "uninfected";
         }};
     }
 }

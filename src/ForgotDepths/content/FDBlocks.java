@@ -3,6 +3,7 @@ package ForgotDepths.content;
 import ForgotDepths.classes.blocks.defence.*;
 import ForgotDepths.classes.blocks.environment.*;
 import ForgotDepths.classes.blocks.power.LinkLessNode;
+import ForgotDepths.classes.blocks.production.WallCollector;
 import ForgotDepths.classes.blocks.production.WretchingDrill;
 import ForgotDepths.classes.blocks.storage.ScrapCore;
 import ForgotDepths.classes.blocks.units.MechPad;
@@ -12,6 +13,7 @@ import ForgotDepths.graphics.FDPal;
 import arc.Core;
 import arc.graphics.Color;
 import arc.math.Interp;
+import mindustry.content.Blocks;
 import mindustry.content.Fx;
 import mindustry.content.StatusEffects;
 import mindustry.entities.bullet.*;
@@ -42,8 +44,10 @@ public class FDBlocks {
             oldScrapFloor, oldScrapWall, oldScrapBridge, oldScrapOre, scrapPorp,
             //Quarry
             shaftStone, shaftStoneWall, tarnishedLeadOre, surgeGrowthFloor, surgeGrowth, surgeCluster,
+            //City
+            plateFloor, plateBorder, plateWall, gardenFloor, gardenBorder, gardenTree,
             //Hazards
-            scraplash, disabledDreadnought, quarryMine, quarryMineLarge,
+            scraplash, disabledDreadnought, quarryMine,
         //crafting
         pressurizer, cellForge,
         //power
@@ -100,7 +104,7 @@ public class FDBlocks {
             variants = 2;
             oldScrapFloor.asFloor().decoration = this;
         }};
-
+        //env tarn
         shaftStone = new Floor("shaft-stone", 3);
         shaftStoneWall = new StaticWall("shaft-stone-wall");
         tarnishedLeadOre = new ShineOre(tarnishedLead){{
@@ -140,6 +144,10 @@ public class FDBlocks {
             lightRadius = 12f;
             emitLight = true;
             itemDrop = powerCrystal;
+        }};
+        //env pure
+        plateFloor = new Floor("plate-floor", 4){{
+            drawEdgeIn = drawEdgeOut = false;
         }};
 
         //hazard
@@ -411,6 +419,10 @@ public class FDBlocks {
                 baseLength = 6;
                 strokeFrom = strokeTo = 1.25f;
             }};
+        }};
+        collector = new WallCollector("collector"){{
+            requirements(Category.production, with(oldScrap, 20, tarnishedLead, 15));
+            size = 2;
         }};
 
         //storage

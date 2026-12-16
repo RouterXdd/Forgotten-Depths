@@ -16,6 +16,7 @@ public class LayingMine extends Block {
         super(name);
         solid = true;
         update = true;
+        targetable = false;
     }
     @Override
     public void drawPlace(int x, int y, int rotation, boolean valid){
